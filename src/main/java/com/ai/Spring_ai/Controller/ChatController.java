@@ -1,6 +1,7 @@
 package com.ai.Spring_ai.Controller;
 
-import org.springframework.ai.chat.client.ChatClient;
+import com.ai.Spring_ai.entity.Response;
+import com.ai.Spring_ai.service.ChatService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,17 +12,29 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping
 public class ChatController {
 
- //   private final ChatClient openAiChatClient;
-    private final ChatClient ollamaChatClient;
+    private final ChatService chatService;
 
-    public ChatController(ChatClient ollamaChatClient) {
-     //   this.openAiChatClient = openAiChatClient;
-        this.ollamaChatClient = ollamaChatClient;
+    public ChatController(ChatService chatService) {
+        this.chatService = chatService;
     }
 
     @GetMapping("/chat")
-    public ResponseEntity<String> chat(@RequestParam("message") String message) {
-        String response = ollamaChatClient.prompt(message).call().content();
-        return ResponseEntity.ok(response);
+    public ResponseEntity<Response> chat(@RequestParam("message") String message) {
+       // String response = ollamaChatClient.prompt(message).call().content();
+        return ResponseEntity.ok(chatService.sendMessage(message));
     }
+
+    @GetMapping("/prompt")
+    public ResponseEntity<String> query(@RequestParam("message") String message) {
+        // String response = ollamaChatClient.prompt(message).call().content();
+        return ResponseEntity.ok(chatService.prompt(message));
+    }
+
+    @GetMapping("/promptflunent")
+    public ResponseEntity<String> queryfluent() {
+        // String response = ollamaChatClient.prompt(message).call().content();
+        return ResponseEntity.ok(chatService.promptFluent());
+    }
+
+
 }
